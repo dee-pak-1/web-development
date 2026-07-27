@@ -121,6 +121,51 @@ topBtn.onclick = function () {
 
 
 // ==========================
+// Contact Form Validation
+// ==========================
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const errors = [];
+
+    if (!name) {
+        errors.push("Please enter your name.");
+    }
+
+    if (!email) {
+        errors.push("Please enter your email.");
+    } else if (!validateEmail(email)) {
+        errors.push("Please enter a valid email address.");
+    }
+
+    if (!message) {
+        errors.push("Please enter a message.");
+    }
+
+    if (errors.length > 0) {
+        formMessage.textContent = errors.join(" ");
+        formMessage.className = "form-message error";
+        return;
+    }
+
+    formMessage.textContent = "Thank you! Your message has been submitted successfully.";
+    formMessage.className = "form-message success";
+    contactForm.reset();
+});
+
+function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+
+// ==========================
 // Scroll Animation
 // ==========================
 
